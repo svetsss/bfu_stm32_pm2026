@@ -124,11 +124,18 @@ void draw_chessboard(void) {
     oled_send_cmd(0x00);
     oled_send_cmd(0x07);
 
-    // проходимся по всем 8 страницам и 128 столбцам
+    const uint8_t display_width = 128U;
+    const uint8_t cell_pixels = 8U;
+    const uint8_t board_width = 8U * cell_pixels;
+    const uint8_t board_left = (display_width - board_width) / 2U;
+    const uint8_t board_right = board_left + board_width;
+
+    // Восемь страниц образуют восемь рядов клеток.
+    // Столбцы за пределами доски остаются тёмными.
     for (uint8_t page = 0; page < 8; page++) {
-        for (uint8_t col = 0; col < 128; col++) {
-            // делим столбец на 8, чтобы клетки были 8х8 пикселей
-            if (((page + (col >> 3)) & 1U) == 0) {
+        for (uint8_t col = 0; col < display_width; col++) {
+            if (col >= board_left && col < board_right &&
+                ((page + (col - board_left) / cell_pixels) & 1U) == 0U) {
                 oled_send_data(0xFF); // закрашиваем столбик
             } else {
                 oled_send_data(0x00); // оставляем пустым
