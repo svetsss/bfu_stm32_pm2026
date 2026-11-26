@@ -3,3 +3,8 @@
 /picsimlab_runtime_backup*/
 .DS_Store
 *.zip
+
+/labs/**/build/
+/labs/lab-03/src/firmware.bin
+/labs/lab-03/src/firmware.elf
+/labs/lab-03/src/firmware.hex
